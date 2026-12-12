@@ -1,2 +1,7 @@
 django
 djangorestframework
+
+python-dotenv
+
+pymysql
+cryptography
