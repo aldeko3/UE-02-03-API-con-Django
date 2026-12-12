@@ -27,6 +27,13 @@ class FavoriteStreamerViewSet(viewsets.ModelViewSet):
     queryset = FavoriteStreamer.objects.all()
     serializer_class = FavoriteStreamerSerializer
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        user_id = self.request.query_params.get("user")
+        if user_id is not None:
+            queryset = queryset.filter(user_id=user_id)
+        return queryset
+
     def perform_create(self, serializer):
         login = serializer.validated_data["twitch_streamer_login"]
         streamer = get_streamer_data(
@@ -44,10 +51,24 @@ class PlaylistViewSet(viewsets.ModelViewSet):
     queryset = Playlist.objects.all()
     serializer_class = PlaylistSerializer
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        user_id = self.request.query_params.get("user")
+        if user_id is not None:
+            queryset = queryset.filter(user_id=user_id)
+        return queryset
+
 
 class PlaylistItemViewSet(viewsets.ModelViewSet):
     queryset = PlaylistItem.objects.all()
     serializer_class = PlaylistItemSerializer
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        playlist_id = self.request.query_params.get("playlist")
+        if playlist_id is not None:
+            queryset = queryset.filter(playlist_id=playlist_id)
+        return queryset
 
     def perform_create(self, serializer):
         video_id = serializer.validated_data["twitch_video_id"]
