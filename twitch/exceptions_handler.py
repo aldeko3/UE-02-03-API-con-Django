@@ -10,7 +10,7 @@ def custom_exception_handler(exc, context):
 
     if isinstance(exc, IntegrityError):
         return Response(
-            {"detail": "El registro ya existe (restricción de unicidad)."},
+            {"detail": "El registro ya existe en este usuario."},
             status=409,
         )
 
